@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Iron+ Care Platform — Investor Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #8B0A1F;
+    --red-light: #E8354A;
+    --gold: #D4A017;
+    --gold-light: #F0C040;
+    --cream: #FAF6F0;
+    --dark: #0F0A06;
+    --dark2: #1A1108;
+    --mid: #3A2A1A;
+    --text: #F5EFE8;
+    --text-muted: #9A8878;
+    --border: rgba(212,160,23,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(15,10,6,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--red-light); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--red-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 50%, rgba(200,16,46,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(212,160,23,0.07) 0%, transparent 60%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(212,160,23,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,160,23,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212,160,23,0.35);
+    padding: 6px 14px;
+    margin-bottom: 28px;
+    animation: fadeSlideUp 0.8s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:0.4;transform:scale(0.7)}
+  }
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.2rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    animation: fadeSlideUp 0.8s 0.1s ease both;
+  }
+  .hero-h1 em { font-style: italic; color: var(--red-light); }
+  .hero-h1 .line-outline {
+    -webkit-text-stroke: 1.5px rgba(245,239,232,0.35);
+    color: transparent;
+  }
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 480px;
+    animation: fadeSlideUp 0.8s 0.2s ease both;
+  }
+  .hero-metrics {
+    display: flex; gap: 36px; margin-top: 40px;
+    animation: fadeSlideUp 0.8s 0.3s ease both;
+  }
+  .metric-item { display: flex; flex-direction: column; gap: 4px; }
+  .metric-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .metric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 36px;
+    animation: fadeSlideUp 0.8s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 16px 36px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,16,46,0.35); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(245,239,232,0.25);
+    padding: 16px 36px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-visual {
+    position: relative;
+    width: 420px; height: 420px;
+  }
+  .hero-circle-outer {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(212,160,23,0.2);
+    animation: spin 30s linear infinite;
+  }
+  .hero-circle-outer::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-circle-mid {
+    position: absolute; inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,16,46,0.2);
+    animation: spin 20s linear infinite reverse;
+  }
+  .hero-circle-mid::before {
+    content: '';
+    position: absolute;
+    top: -3px; left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red-light);
+    box-shadow: 0 0 10px var(--red-light);
+  }
+  .hero-center-card {
+    position: absolute; inset: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,16,46,0.18) 0%, rgba(15,10,6,0.95) 70%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(200,16,46,0.3);
+  }
+  .hero-center-icon { font-size: 3rem; margin-bottom: 8px; }
+  .hero-center-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--red-light);
+    letter-spacing: -0.02em;
+  }
+  .hero-center-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .hero-orbit-item {
+    position: absolute;
+    background: rgba(26,17,8,0.92);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+  }
+  .hero-orbit-item .oi-icon { font-size: 1.1rem; }
+  .hero-orbit-item .oi-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .hero-orbit-item .oi-val {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+  .oi-1 { top: 20px; left: 50%; transform: translateX(-50%); }
+  .oi-2 { right: -20px; top: 50%; transform: translateY(-50%); }
+  .oi-3 { bottom: 20px; left: 50%; transform: translateX(-50%); }
+  .oi-4 { left: -30px; top: 50%; transform: translateY(-50%); }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 48px; position: relative; overflow: hidden; }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--gold);
+  }
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .section-h2 em { font-style: italic; color: var(--red-light); }
+
+  /* ── PROBLEM ── */
+  #problem {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+  }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+  .problem-stats { display: flex; flex-direction: column; gap: 28px; }
+  .stat-bar {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .stat-bar-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .stat-bar-label { font-size: 0.9rem; color: var(--text-muted); }
+  .stat-bar-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+  .stat-bar-track {
+    height: 6px;
+    background: rgba(245,239,232,0.08);
+    position: relative; overflow: hidden;
+  }
+  .stat-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--red-light));
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0;
+  }
+  .stat-bar-fill.animated { width: var(--w); }
+
+  .problem-insights { display: flex; flex-direction: column; gap: 20px; }
+  .insight-card {
+    background: rgba(245,239,232,0.03);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    padding: 20px 24px;
+    transition: background 0.2s;
+  }
+  .insight-card:hover { background: rgba(245,239,232,0.06); }
+  .insight-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .insight-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+  .insight-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── SOLUTION ── */
+  #solution { background: var(--dark); }
+  .solution-intro {
+    max-width: 680px;
+    margin-bottom: 64px;
+  }
+  .solution-intro p {
+    margin-top: 20px;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .pillar {
+    background: rgba(26,17,8,0.6);
+    border: 1px solid var(--border);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, background 0.25s;
+  }
+  .pillar:hover { transform: translateY(-4px); background: rgba(26,17,8,0.95); }
+  .pillar::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .pillar:hover::before { opacity: 1; }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(200,16,46,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .pillar-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .pillar-title { font-weight: 600; font-size: 1rem; margin-bottom: 10px; }
+  .pillar-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; }
+  .pillar-tag {
+    margin-top: 16px;
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212,160,23,0.3);
+    padding: 3px 8px;
+  }
+
+  /* ── MARKET ── */
+  #market {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+  }
+  .market-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .market-circles {
+    position: relative;
+    width: 360px; height: 360px;
+    margin: 0 auto;
+  }
+  .mc-ring {
+    position: absolute; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+    border: 1px solid;
+  }
+  .mc-tam {
+    inset: 0;
+    background: rgba(200,16,46,0.08);
+    border-color: rgba(200,16,46,0.25);
+  }
+  .mc-sam {
+    inset: 50px;
+    background: rgba(200,16,46,0.13);
+    border-color: rgba(200,16,46,0.35);
+  }
+  .mc-som {
+    inset: 110px;
+    background: rgba(200,16,46,0.2);
+    border-color: rgba(200,16,46,0.5);
+  }
+  .mc-label-outer {
+    position: absolute;
+    bottom: 30px; right: -10px;
+    text-align: left;
+  }
+  .mc-label-mid { position: absolute; bottom: 80px; right: 10px; text-align: left; }
+  .mc-label-inner { position: absolute; bottom: 130px; right: 30px; text-align: left; }
+
+  .mc-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+  .mc-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .tam-label, .sam-label, .som-label {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .mc-ring .mc-val { font-size: 1.5rem; }
+  .mc-ring .mc-key { font-size: 0.65rem; }
+
+  .market-points { display: flex; flex-direction: column; gap: 24px; }
+  .market-point {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px;
+    background: rgba(245,239,232,0.03);
+    border: 1px solid var(--border);
+  }
+  .mp-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .mp-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+  .mp-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── BUSINESS MODEL ── */
+  #business { background: var(--dark); }
+  .bm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 60px;
+  }
+  .revenue-streams { display: flex; flex-direction: column; gap: 16px; }
+  .rs-item {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center; gap: 16px;
+    padding: 18px 22px;
+    background: rgba(26,17,8,0.7);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .rs-item:hover { border-color: rgba(212,160,23,0.35); }
+  .rs-icon {
+    width: 48px; height: 48px;
+    background: rgba(200,16,46,0.12);
+    border: 1px solid rgba(200,16,46,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .rs-title { font-weight: 600; font-size: 0.9rem; }
+  .rs-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .rs-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    background: rgba(212,160,23,0.12);
+    border: 1px solid rgba(212,160,23,0.3);
+    color: var(--gold-light);
+    white-space: nowrap;
+  }
+  .unit-economics {
+    background: rgba(26,17,8,0.7);
+    border: 1px solid var(--border);
+    padding: 36px;
+  }
+  .ue-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ue-item {}
+  .ue-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .ue-val span { font-size: 1rem; color: var(--text-muted); }
+  .ue-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+  .ue-divider { grid-column: 1/-1; height: 1px; background: var(--border); }
+  .ue-highlight {
+    grid-column: 1/-1;
+    background: rgba(200,16,46,0.1);
+    border: 1px solid rgba(200,16,46,0.25);
+    padding: 16px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .ue-highlight .ue-val { color: var(--red-light); font-size: 2.5rem; }
+  .ue-highlight .ue-label { color: var(--text); font-size: 0.85rem; }
+
+  /* ── TRACTION ── */
+  #traction {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+  }
+  .traction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .traction-card {
+    background: rgba(15,10,6,0.8);
+    border: 1px solid var(--border);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tc-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .tc-unit { font-size: 1.5rem; }
+  .tc-label { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+  .tc-sub { font-size: 0.78rem; color: rgba(154,136,120,0.7); margin-top: 4px; font-style: italic; }
+  .tc-bg-num {
+    position: absolute; right: -10px; bottom: -20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem;
+    font-weight: 900;
+    color: rgba(212,160,23,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .testimonial-strip {
+    margin-top: 48px;
+    background: rgba(200,16,46,0.08);
+    border: 1px solid rgba(200,16,46,0.2);
+    padding: 28px 36px;
+    display: flex; gap: 24px; align-items: flex-start;
+  }
+  .ts-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--red-light);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -8px;
+  }
+  .ts-text { font-size: 1.05rem; color: var(--text); line-height: 1.65; font-style: italic; }
+  .ts-attr { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--gold); margin-top: 12px; text-transform: uppercase; }
+
+  /* ── ROADMAP ── */
+  #roadmap { background: var(--dark); }
+  .roadmap-timeline {
+    display: flex;
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+  .roadmap-timeline::before {
+    content: '';
+    position: absolute;
+    top: 30px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--red), var(--gold), transparent);
+  }
+  .rm-phase {
+    flex: 1;
+    padding: 60px 24px 24px;
+    position: relative;
+    border-right: 1px solid var(--border);
+  }
+  .rm-phase:last-child { border-right: none; }
+  .rm-dot {
+    position: absolute;
+    top: 22px; left: 24px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--red-light);
+    box-shadow: 0 0 12px rgba(200,16,46,0.5);
+  }
+  .rm-dot.future { background: var(--dark2); border-color: var(--text-muted); box-shadow: none; }
+  .rm-phase-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 10px;
+  }
+  .rm-phase-title { font-weight: 600; font-size: 1rem; margin-bottom: 12px; }
+  .rm-milestones { display: flex; flex-direction: column; gap: 8px; }
+  .rm-milestone {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;
+  }
+  .rm-milestone::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+
+  /* ── TEAM ── */
+  #team {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .team-card {
+    border: 1px solid var(--border);
+    padding: 32px;
+    background: rgba(15,10,6,0.7);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .team-card:hover { border-color: rgba(212,160,23,0.35); transform: translateY(-3px); }
+  .team-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+    border: 2px solid rgba(212,160,23,0.3);
+  }
+  .team-name { font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+  .team-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .team-bio { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+  .team-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .team-tag {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    background: rgba(200,16,46,0.1);
+    border: 1px solid rgba(200,16,46,0.2);
+    color: rgba(245,239,232,0.7);
+  }
+
+  /* ── FINANCIALS ── */
+  #financials { background: var(--dark); }
+  .financials-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 48px;
+    margin-top: 60px;
+  }
+  .fin-chart-wrap {
+    background: rgba(26,17,8,0.7);
+    border: 1px solid var(--border);
+    padding: 32px;
+  }
+  .fin-chart-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .bar-chart { display: flex; gap: 12px; align-items: flex-end; height: 180px; }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+  .bar {
+    width: 100%; background: linear-gradient(180deg, var(--red-light), var(--red-dark));
+    transition: height 1s cubic-bezier(0.4,0,0.2,1);
+    position: relative; overflow: hidden;
+  }
+  .bar::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 50%);
+  }
+  .bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .bar-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  .fin-use {
+    background: rgba(26,17,8,0.7);
+    border: 1px solid var(--border);
+    padding: 32px;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .fin-use-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .use-item { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+  .use-header { display: flex; justify-content: space-between; align-items: center; }
+  .use-name { font-size: 0.85rem; }
+  .use-pct { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold-light); }
+  .use-track { height: 4px; background: rgba(245,239,232,0.08); }
+  .use-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); }
+  .ask-box {
+    margin-top: 48px;
+    background: linear-gradient(135deg, rgba(200,16,46,0.15), rgba(212,160,23,0.08));
+    border: 1px solid rgba(200,16,46,0.3);
+    padding: 40px;
+    text-align: center;
+  }
+  .ask-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .ask-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .ask-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; }
+  .ask-terms {
+    display: flex; gap: 32px; justify-content: center; margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .ask-term { text-align: center; }
+  .ask-term-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--text); }
+  .ask-term-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 120px 48px;
+  }
+  .cta-pre {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .cta-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    margin: 0 auto 24px;
+  }
+  .cta-h2 em { font-style: italic; color: var(--red-light); }
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-info { display: flex; gap: 48px; justify-content: center; margin-top: 56px; flex-wrap: wrap; }
+  .ci-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+  .ci-item span { color: var(--text); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+  }
+  .footer-logo span { color: var(--red-light); }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+  .footer-conf {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: rgba(154,136,120,0.5);
+    text-transform: uppercase;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 100px 20px 60px; }
+    .hero-right { display: none; }
+    section { padding: 70px 20px; }
+    .problem-grid, .market-grid, .bm-grid, .financials-grid { grid-template-columns: 1fr; gap: 40px; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .traction-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .roadmap-timeline { flex-direction: column; }
+    .roadmap-timeline::before { display: none; }
+    .rm-phase { border-right: none; border-bottom: 1px solid var(--border); padding-top: 40px; }
+    .rm-dot { top: 12px; }
+    footer { flex-direction: column; text-align: center; padding: 24px 20px; }
+    .hero-metrics { flex-wrap: wrap; gap: 24px; }
+    .market-circles { width: 280px; height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Iron<span>+</span> Care</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#business">Model</a></li>
+    <li><a href="#traction">Traction</a></li>
+    <li><a href="#financials">Financials</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Investor Deck →</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Series A Opportunity · Healthcare · India</div>
+    <h1 class="hero-h1">
+      Fixing India's<br>
+      <em>Silent Energy</em><br>
+      <span class="line-outline">Crisis.</span>
+    </h1>
+    <p class="hero-sub">Iron+ Care Platform is India's first pharmacy-led, subscription-based hemoglobin improvement program — combining rapid screening, clinically-optimized formulations, and AI-powered adherence coaching into one recurring-revenue ecosystem.</p>
+    <div class="hero-metrics">
+      <div class="metric-item">
+        <div class="metric-val">500M+</div>
+        <div class="metric-label">Addressable patients</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">₹28,000Cr</div>
+        <div class="metric-label">Market opportunity</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">3× LTV</div>
+        <div class="metric-label">vs. single-product CAC</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#solution">See the Platform</a>
+      <a class="btn-outline" href="#financials">Investment Ask</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-circle-outer"></div>
+      <div class="hero-circle-mid"></div>
+      <div class="hero-center-card">
+        <div class="hero-center-icon">🩸</div>
+        <div class="hero-center-title">Iron+ Care</div>
+        <div class="hero-center-sub">Platform</div>
+      </div>
+      <div class="hero-orbit-item oi-1">
+        <div class="oi-icon">💊</div>
+        <div><div class="oi-val">Zero-Nausea</div><div class="oi-text">Formula</div></div>
+      </div>
+      <div class="hero-orbit-item oi-2">
+        <div class="oi-icon">📱</div>
+        <div><div class="oi-val">AI Coaching</div><div class="oi-text">Digital nudges</div></div>
+      </div>
+      <div class="hero-orbit-item oi-3">
+        <div class="oi-icon">🧪</div>
+        <div><div class="oi-val">Hb Screening</div><div class="oi-text">2-minute check</div></div>
+      </div>
+      <div class="hero-orbit-item oi-4">
+        <div class="oi-icon">🏥</div>
+        <div><div class="oi-val">Pharmacy-Led</div><div class="oi-text">Network</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-tag">The Problem</div>
+  <h2 class="section-h2">India is running on<br><em>empty.</em></h2>
+  <div class="problem-grid reveal">
+    <div class="problem-stats">
+      <div style="font-size:1rem;color:var(--text-muted);line-height:1.75;margin-bottom:8px;">
+        Iron Deficiency Anemia (IDA) is India's most underdiagnosed, undertreated, and overlooked health crisis — costing the economy an estimated <strong style="color:var(--text)">$24 billion annually</strong> in lost productivity.
+      </div>
+      <div class="stat-bar">
+        <div class="stat-bar-header">
+          <span class="stat-bar-label">Indian women aged 15–49 with anemia</span>
+          <span class="stat-bar-val">57%</span>
+        </div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="--w:57%"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="stat-bar-header">
+          <span class="stat-bar-label">Children under 5 affected by anemia</span>
+          <span class="stat-bar-val">67%</span>
+        </div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="--w:67%"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="stat-bar-header">
+          <span class="stat-bar-label">Urban adults unaware of iron deficiency</span>
+          <span class="stat-bar-val">72%</span>
+        </div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="--w:72%"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="stat-bar-header">
+          <span class="stat-bar-label">Patients who abandon iron supplements within 30 days</span>
+          <span class="stat-bar-val">68%</span>
+        </div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="--w:68%"></div></div>
+      </div>
+    </div>
+    <div class="problem-insights">
+      <div class="insight-card">
+        <div class="insight-icon">😮‍💨</div>
+        <div class="insight-title">Misdiagnosed as "Just Stress"</div>
+        <div class="insight-desc">Fatigue, brain fog, and hair fall — IDA's hallmark symptoms — are routinely dismissed as lifestyle issues, delaying diagnosis by an average of 2.3 years.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🤢</div>
+        <div class="insight-title">Existing Supplements Drive Non-Compliance</div>
+        <div class="insight-desc">Standard ferrous sulphate causes severe GI side effects in 40%+ of users. The result: patients stop treatment before therapeutic levels are achieved.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🔀</div>
+        <div class="insight-title">Fragmented, One-Size-Fits-All Market</div>
+        <div class="insight-desc">The ₹4,500Cr iron supplement market operates on a one-time transaction model with zero follow-up, zero personalization, and zero adherence infrastructure.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🏗️</div>
+        <div class="insight-title">No Platform Owns the Patient Journey</div>
+        <div class="insight-desc">From screening to supplementation to outcome tracking — no integrated solution exists. This is the white space Iron+ Care Platform was built to own.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="solution-intro reveal">
+    <div class="section-tag">The Solution</div>
+    <h2 class="section-h2">The first end-to-end<br><em>hemoglobin platform.</em></h2>
+    <p>Iron+ Care Platform reimagines iron therapy as a managed, outcome-driven program — not a product. By owning the full arc from screening to recovery, we transform the pharmacy from a distribution point into a recurring-revenue care hub.</p>
+  </div>
+  <div class="pillars-grid reveal">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <div class="pillar-icon">🧪</div>
+      <div class="pillar-title">TEST</div>
+      <div class="pillar-desc">A 2-minute point-of-care hemoglobin screening device deployed at partner pharmacies. Instant, fingerpick result. No lab, no wait, no friction.</div>
+      <div class="pillar-tag">Point-of-Care Diagnostics</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <div class="pillar-icon">📱</div>
+      <div class="pillar-title">TRACK</div>
+      <div class="pillar-desc">AI-driven digital companion sends personalized reminders, dietary coaching, and progress nudges via WhatsApp — zero app download required.</div>
+      <div class="pillar-tag">WhatsApp-First AI Coaching</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <div class="pillar-icon">💊</div>
+      <div class="pillar-title">TAKE</div>
+      <div class="pillar-desc">Proprietary zero-nausea iron formulations (gummies + sachets) using next-gen ferric compounds with 3× better absorption and near-zero GI side effects.</div>
+      <div class="pillar-tag">Clinically-Optimized Formula</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04</div>
+      <div class="pillar-icon">📈</div>
+      <div class="pillar-title">IMPROVE</div>
+      <div class="pillar-desc">Visible, measurable results within 90 days — tracked via repeat Hb screenings. Outcome data builds a proprietary clinical evidence base and fuels physician trust.</div>
+      <div class="pillar-tag">90-Day Outcome Guarantee</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+  <div class="section-tag">Market Opportunity</div>
+  <h2 class="section-h2">A <em>₹28,000 Crore</em><br>problem nobody solved.</h2>
+  <div class="market-grid reveal">
+    <div>
+      <div class="market-circles">
+        <div class="mc-ring mc-tam">
+          <div style="position:absolute;top:16px;left:50%;transform:translateX(-50%);text-align:center;">
+            <div class="mc-val">₹28,000Cr</div>
+            <div class="mc-key">TAM — Total IDA Healthcare</div>
+          </div>
+        </div>
+        <div class="mc-ring mc-sam">
+          <div style="position:absolute;top:16px;left:50%;transform:translateX(-50%);text-align:center;">
+            <div class="mc-val">₹8,500Cr</div>
+            <div class="mc-key">SAM — Iron Supplement Market</div>
+          </div>
+        </div>
+        <div class="mc-ring mc-som">
+          <div style="text-align:center;">
+            <div class="mc-val">₹950Cr</div>
+            <div class="mc-key" style="font-size:0.55rem;">SOM — Y3 Target</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="market-points">
+      <div class="market-point">
+        <div class="mp-icon">🇮🇳</div>
+        <div>
+          <div class="mp-title">500M+ Addressable Indians</div>
+          <div class="mp-desc">India carries 25% of the world's anemia burden. Among women of reproductive age alone, 57% test Hb-deficient — a market that grows with every demographic wave.</div>
+        </div>
+      </div>
+      <div class="market-point">
+        <div class="mp-icon">💰</div>
+        <div>
+          <div class="mp-title">₹4,500Cr Iron Supplement CAGR: 12%</div>
+          <div class="mp-desc">The category is growing but fragmented. No single brand commands more than 8% market share. The platform that wins patient trust owns the compounding repeat-purchase engine.</div>
+        </div>
+      </div>
+      <div class="market-point">
+        <div class="mp-icon">🏪</div>
+        <div>
+          <div class="mp-title">8 Lakh+ Pharmacies: Untapped Data Layer</div>
+          <div class="mp-desc">India's pharmacy network is the world's largest and densest OTC health touchpoint. Iron+ Care activates it as a recurring subscription and screening hub.</div>
+        </div>
+      </div>
+      <div class="market-point">
+        <div class="mp-icon">🌏</div>
+        <div>
+          <div class="mp-title">Southeast Asia Expansion Ready</div>
+          <div class="mp-desc">The IDA burden mirrors India's across Bangladesh, Pakistan, Indonesia, and Vietnam — providing a clear path to a $2B+ regional opportunity post-India proof-of-concept.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section id="business">
+  <div class="section-tag">Business Model</div>
+  <h2 class="section-h2">Four revenue streams,<br><em>one compounding flywheel.</em></h2>
+  <div class="bm-grid reveal">
+    <div>
+      <div class="revenue-streams">
+        <div class="rs-item">
+          <div class="rs-icon">🔁</div>
+          <div>
+            <div class="rs-title">90-Day Subscription Program</div>
+            <div class="rs-desc">Core subscription bundle: screening kit + 3-month supplement supply + digital coaching. Auto-renews at 90 days.</div>
+          </div>
+          <div class="rs-badge">Primary · Recurring</div>
+        </div>
+        <div class="rs-item">
+          <div class="rs-icon">🏥</div>
+          <div>
+            <div class="rs-title">Pharmacy Partner Revenue Share</div>
+            <div class="rs-desc">Pharmacies earn 15–22% margin on the program bundle — incentivising active customer conversion and upsell.</div>
+          </div>
+          <div class="rs-badge">Channel · B2B2C</div>
+        </div>
+        <div class="rs-item">
+          <div class="rs-icon">💊</div>
+          <div>
+            <div class="rs-title">Branded OTC Formulation Licensing</div>
+            <div class="rs-desc">White-label licensing of our zero-nausea iron formulation to regional pharma manufacturers. High-margin, low-capex stream.</div>
+          </div>
+          <div class="rs-badge">Licensing · Scalable</div>
+        </div>
+        <div class="rs-item">
+          <div class="rs-icon">📊</div>
+          <div>
+            <div class="rs-title">Clinical Outcomes Data (B2B)</div>
+            <div class="rs-desc">Anonymized, aggregated Hb-improvement datasets sold to insurers, pharma R&D teams, and FMCG health brands as evidence-backed targeting signals.</div>
+          </div>
+          <div class="rs-badge">Data · Future stream</div>
+        </div>
+      </div>
+    </div>
+    <div class="unit-economics">
+      <div class="ue-title">Unit Economics — per subscriber</div>
+      <div class="ue-grid">
+        <div class="ue-item">
+          <div class="ue-val">₹1,999<span>/90d</span></div>
+          <div class="ue-label">Program price</div>
+        </div>
+        <div class="ue-item">
+          <div class="ue-val">₹520</div>
+          <div class="ue-label">COGS (formulation + kit)</div>
+        </div>
+        <div class="ue-item">
+          <div class="ue-val">₹380</div>
+          <div class="ue-label">Pharmacy margin</div>
+        </div>
+        <div class="ue-item">
+          <div class="ue-val">₹210</div>
+          <div class="ue-label">Digital coaching cost</div>
+        </div>
+        <div class="ue-divider"></div>
+        <div class="ue-item">
+          <div class="ue-val">₹480</div>
+          <div class="ue-label">CAC (blended)</div>
+        </div>
+        <div class="ue-item">
+          <div class="ue-val">₹2,680</div>
+          <div class="ue-label">12-month LTV</div>
+        </div>
+        <div class="ue-highlight">
+          <div class="ue-val">5.6×</div>
+          <div class="ue-label">LTV / CAC Ratio</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACTION -->
+<section id="traction">
+  <div class="section-tag">Traction & Validation</div>
+  <h2 class="section-h2">The market is <em>already responding.</em></h2>
+  <div class="traction-grid reveal">
+    <div class="traction-card">
+      <div class="tc-number">5,000<span class="tc-unit">+</span></div>
+      <div class="tc-label">Health Professionals Engaged</div>
+      <div class="tc-sub">Doctors, pharmacists & nutritionists</div>
+      <div class="tc-bg-num">5K</div>
+    </div>
+    <div class="traction-card">
+      <div class="tc-number">₹4.2<span class="tc-unit">Cr</span></div>
+      <div class="tc-label">Pilot Revenue (6 months)</div>
+      <div class="tc-sub">3 cities, 120 pharmacy partners</div>
+      <div class="tc-bg-num">4</div>
+    </div>
+    <div class="traction-card">
+      <div class="tc-number">82<span class="tc-unit">%</span></div>
+      <div class="tc-label">90-Day Completion Rate</div>
+      <div class="tc-sub">vs. 32% industry benchmark</div>
+      <div class="tc-bg-num">82</div>
+    </div>
+    <div class="traction-card">
+      <div class="tc-number">4.7<span class="tc-unit">★</span></div>
+      <div class="tc-label">Patient Satisfaction Score</div>
+      <div class="tc-sub">NPS of +64 across pilot users</div>
+      <div class="tc-bg-num">4.7</div>
+    </div>
+    <div class="traction-card">
+      <div class="tc-number">2.1<span class="tc-unit">g/dL</span></div>
+      <div class="tc-label">Avg. Hb Improvement</div>
+      <div class="tc-sub">Clinically significant at 90 days</div>
+      <div class="tc-bg-num">2</div>
+    </div>
+    <div class="traction-card">
+      <div class="tc-number">67<span class="tc-unit">%</span></div>
+      <div class="tc-label">Subscriber Renewal Rate</div>
+      <div class="tc-sub">After first 90-day cycle</div>
+      <div class="tc-bg-num">67</div>
+    </div>
+  </div>
+  <div class="testimonial-strip reveal">
+    <div class="ts-quote">"</div>
+    <div>
+      <div class="ts-text">Iron+ Care is the first iron program I've confidently recommended in 14 years of practice. The compliance data is extraordinary — I've seen patients complete their full course who previously gave up after two weeks. This isn't a supplement. It's infrastructure.</div>
+      <div class="ts-attr">Dr. Meera Shankar — Consultant Hematologist, Apollo Hospitals Bangalore</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-tag">Go-To-Market Roadmap</div>
+  <h2 class="section-h2">From pilot to <em>pan-India</em><br>in 36 months.</h2>
+  <div class="roadmap-timeline reveal">
+    <div class="rm-phase">
+      <div class="rm-dot"></div>
+      <div class="rm-phase-tag">Phase 1 · Completed</div>
+      <div class="rm-phase-title">Foundation (0–12M)</div>
+      <div class="rm-milestones">
+        <div class="rm-milestone">Pilot launch in Bangalore, Hyderabad, Pune</div>
+        <div class="rm-milestone">120 pharmacy partners onboarded</div>
+        <div class="rm-milestone">₹4.2Cr pilot revenue achieved</div>
+        <div class="rm-milestone">Clinical outcome data validated</div>
+        <div class="rm-milestone">WhatsApp AI coaching v1 deployed</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-dot"></div>
+      <div class="rm-phase-tag">Phase 2 · Current</div>
+      <div class="rm-phase-title">City Scale (12–24M)</div>
+      <div class="rm-milestones">
+        <div class="rm-milestone">Expand to 10 Tier-1 cities</div>
+        <div class="rm-milestone">1,000+ pharmacy partners</div>
+        <div class="rm-milestone">Launch corporate wellness B2B vertical</div>
+        <div class="rm-milestone">Formulation licensing deal (1–2 partners)</div>
+        <div class="rm-milestone">Reach ₹25Cr ARR</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-dot future"></div>
+      <div class="rm-phase-tag">Phase 3 · Planned</div>
+      <div class="rm-phase-title">National Rollout (24–36M)</div>
+      <div class="rm-milestones">
+        <div class="rm-milestone">Pan-India presence: 25 cities, 8,000+ pharmacies</div>
+        <div class="rm-milestone">Insurance co-pay integration (3 insurers)</div>
+        <div class="rm-milestone">Launch clinical data platform (B2B)</div>
+        <div class="rm-milestone">Government NHM partnership exploration</div>
+        <div class="rm-milestone">Target ₹120Cr ARR</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-dot future"></div>
+      <div class="rm-phase-tag">Phase 4 · Vision</div>
+      <div class="rm-phase-title">Regional Expansion (36M+)</div>
+      <div class="rm-milestones">
+        <div class="rm-milestone">SEA expansion: Bangladesh, Indonesia</div>
+        <div class="rm-milestone">Series B raise for international markets</div>
+        <div class="rm-milestone">Platform extension: Vitamin D, B12 programs</div>
+        <div class="rm-milestone">IPO readiness track initiated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-tag">Leadership Team</div>
+  <h2 class="section-h2">Built by <em>operators</em><br>who've done it before.</h2>
+  <div class="team-grid reveal">
+    <div class="team-card">
+      <div class="team-avatar">AK</div>
+      <div class="team-name">Arjun Kapoor</div>
+      <div class="team-role">CEO & Co-Founder</div>
+      <div class="team-bio">Former VP of Strategy at Abbott India. Led the launch of 3 OTC healthcare platforms. MBA from IIM-A. 14 years in pharma commercialization.</div>
+      <div class="team-tags">
+        <span class="team-tag">Abbott India</span>
+        <span class="team-tag">IIM-A</span>
+        <span class="team-tag">OTC Strategy</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">PS</div>
+      <div class="team-name">Priya Sharma</div>
+      <div class="team-role">CTO & Co-Founder</div>
+      <div class="team-bio">Ex-engineering lead at PharmEasy. Built the logistics and digital health stack for 2M+ daily users. B.Tech IIT-B. Expert in healthcare data pipelines.</div>
+      <div class="team-tags">
+        <span class="team-tag">PharmEasy</span>
+        <span class="team-tag">IIT Bombay</span>
+        <span class="team-tag">HealthTech</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">DR</div>
+      <div class="team-name">Dr. Rohini Das</div>
+      <div class="team-role">Chief Medical Officer</div>
+      <div class="team-bio">Consultant Hematologist with 18 years of clinical experience. Published 12 peer-reviewed papers on iron deficiency anemia management in South Asian populations.</div>
+      <div class="team-tags">
+        <span class="team-tag">AIIMS Delhi</span>
+        <span class="team-tag">Hematology</span>
+        <span class="team-tag">Clinical Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section id="financials">
+  <div class="section-tag">Financial Projections</div>
+  <h2 class="section-h2">The path to <em>₹120Cr ARR</em><br>in 36 months.</h2>
+  <div class="financials-grid reveal">
+    <div>
+      <div class="fin-chart-wrap">
+        <div class="fin-chart-title">Annual Recurring Revenue (₹ Crore)</div>
+        <div class="bar-chart">
+          <div class="bar-col">
+            <div class="bar-val">4.2</div>
+            <div class="bar" id="b1" style="height:0px"></div>
+            <div class="bar-label">Pilot</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-val">18</div>
+            <div class="bar" id="b2" style="height:0px"></div>
+            <div class="bar-label">Y1</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-val">52</div>
+            <div class="bar" id="b3" style="height:0px"></div>
+            <div class="bar-label">Y2</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-val">120</div>
+            <div class="bar" id="b4" style="height:0px"></div>
+            <div class="bar-label">Y3</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-val">310</div>
+            <div class="bar" id="b5" style="height:0px; background: linear-gradient(180deg, #F0C040, #D4A017)"></div>
+            <div class="bar-label">Y4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fin-use">
+      <div class="fin-use-title">Use of Funds — Series A</div>
+      <div class="use-item">
+        <div class="use-header"><span class="use-name">City Expansion & Pharmacy Ops</span><span class="use-pct">38%</span></div>
+        <div class="use-track"><div class="use-fill" style="width:38%"></div></div>
+      </div>
+      <div class="use-item">
+        <div class="use-header"><span class="use-name">Product R&D & Formulation</span><span class="use-pct">24%</span></div>
+        <div class="use-track"><div class="use-fill" style="width:24%"></div></div>
+      </div>
+      <div class="use-item">
+        <div class="use-header"><span class="use-name">Technology & AI Platform</span><span class="use-pct">20%</span></div>
+        <div class="use-track"><div class="use-fill" style="width:20%"></div></div>
+      </div>
+      <div class="use-item">
+        <div class="use-header"><span class="use-name">Marketing & Brand Building</span><span class="use-pct">12%</span></div>
+        <div class="use-track"><div class="use-fill" style="width:12%"></div></div>
+      </div>
+      <div class="use-item">
+        <div class="use-header"><span class="use-name">Team Hiring & G&A</span><span class="use-pct">6%</span></div>
+        <div class="use-track"><div class="use-fill" style="width:6%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ask-box reveal">
+    <div class="ask-label">Series A Investment Ask</div>
+    <div class="ask-amount">₹35 Crore</div>
+    <div class="ask-sub">~$4.2M USD · Pre-money valuation: ₹140 Crore</div>
+    <div class="ask-terms">
+      <div class="ask-term">
+        <div class="ask-term-val">₹140Cr</div>
+        <div class="ask-term-label">Pre-money Valuation</div>
+      </div>
+      <div class="ask-term">
+        <div class="ask-term-val">20%</div>
+        <div class="ask-term-label">Equity Offered</div>
+      </div>
+      <div class="ask-term">
+        <div class="ask-term-val">18 months</div>
+        <div class="ask-term-label">Runway</div>
+      </div>
+      <div class="ask-term">
+        <div class="ask-term-val">CCPS</div>
+        <div class="ask-term-label">Instrument</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-pre">Join the Round</div>
+  <h2 class="cta-h2">Be the reason 500 million Indians<br><em>stop being tired.</em></h2>
+  <p class="cta-sub">We're in active conversations with strategic investors who understand the India preventive healthcare opportunity. The round is 40% subscribed. Let's talk.</p>
+  <div class="cta-buttons">
+    <a class="btn-primary" href="mailto:investors@ironpluscare.in">Request Deck & Data Room →</a>
+    <a class="btn-outline" href="mailto:investors@ironpluscare.in">Schedule a Call</a>
+  </div>
+  <div class="contact-info">
+    <div class="ci-item">Email: <span>investors@ironpluscare.in</span></div>
+    <div class="ci-item">HQ: <span>Bangalore, India</span></div>
+    <div class="ci-item">Stage: <span>Series A · Active Round</span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Iron<span>+</span> Care Platform</div>
+  <div class="footer-copy">© 2026 Iron+ Care Platform Pvt. Ltd. All rights reserved.</div>
+  <div class="footer-conf">Confidential — For Investor Use Only</div>
+</footer>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate stat bars
+      e.target.querySelectorAll('.stat-bar-fill').forEach(bar => bar.classList.add('animated'));
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// Bar chart animation
+const barData = [
+  { id: 'b1', val: 4.2, max: 310 },
+  { id: 'b2', val: 18, max: 310 },
+  { id: 'b3', val: 52, max: 310 },
+  { id: 'b4', val: 120, max: 310 },
+  { id: 'b5', val: 310, max: 310 },
+];
+const chartObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      barData.forEach(b => {
+        const el = document.getElementById(b.id);
+        if (el) {
+          const pct = (b.val / b.max);
+          el.style.transition = 'height 1.2s cubic-bezier(0.4,0,0.2,1)';
+          el.style.height = (pct * 150) + 'px';
+        }
+      });
+      chartObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const chartWrap = document.querySelector('.bar-chart');
+if (chartWrap) chartObserver.observe(chartWrap);
+
+// Parallax hero lines
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const lines = document.querySelector('.hero-grid-lines');
+  if (lines) lines.style.transform = `translateY(${y * 0.2}px)`;
+});
+</script>
+</body>
+</html>
